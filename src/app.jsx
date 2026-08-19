@@ -166,7 +166,22 @@ export default React.createClass({
     },
     setStateIfRefActive: function (refIndex) {
         if (refIndex === this.state.currentRefIndex) {
-            this.prepareAndSetState(refIndex)
+            var layout = this.layouts[refIndex];
+
+            if (layout.updateTimer) {
+                clearTimeout(layout.updateTimer);
+                layout.updateTimer = null;
+            }
+
+            var _this = this;
+
+            layout.updateTimer = setTimeout(function () {
+                layout.updateTimer = null;
+
+                if (refIndex === _this.state.currentRefIndex) {
+                    _this.prepareAndSetState(refIndex);
+                }
+            }, 250);
         }
     },
     prepareAndSetState: function (refIndex) {
